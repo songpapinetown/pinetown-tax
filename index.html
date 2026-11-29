@@ -1210,7 +1210,8 @@ function renderBottom() {
   const mk = (label, cls, fn, disabled) => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "btn" + (cls ? " " + cls : ""); b.textContent = label;
-    if (disabled) b.disabled = true; else b.addEventListener("click", fn);
+    b.disabled = !!disabled;
+    if (fn) b.addEventListener("click", fn);
     return b;
   };
   if (state.screen === "price") {
