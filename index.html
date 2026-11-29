@@ -911,7 +911,19 @@ function syncPrices() {
     t25.classList.add("empty");
   }
 
-  renderBottom();
+  updateStartButton();
+}
+
+/* 입력 중에는 버튼을 새로 만들지 않고 글자·상태만 바꾼다.
+   새로 만들면 손가락이 누르는 순간 버튼이 교체되어 첫 탭이 사라진다. */
+function updateStartButton() {
+  const host = $("bottombar");
+  const b = host.querySelector("button.btn");
+  if (!b) { renderBottom(); return; }
+  const ok = state.price2026 > 0;
+  const label = ok ? "보유 조건 입력하기" : "2026년 공시가격을 입력해 주세요";
+  if (b.textContent !== label) b.textContent = label;
+  if (b.disabled === ok) b.disabled = !ok;
 }
 
 /* ---------- 2. 조건 ---------- */
