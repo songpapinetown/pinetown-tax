@@ -831,6 +831,7 @@ const toEokMan = n => {
   if (m) return `${nf.format(m)}만원`;
   return "0원";
 };
+const money = n => n >= 1e8 ? "약 " + toEokMan(n) : manwon(n);
 
 /* ---------- 상태 ---------- */
 const AGE_BANDS  = [["60세 미만", 0], ["60—64세", 60], ["65—69세", 65], ["70세 이상", 70]];
